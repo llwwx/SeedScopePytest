@@ -1,37 +1,129 @@
-# SeedScopePytest
+<p align="center">
+  <img src="assets/banner.svg" alt="SeedScopePytest · Testing  /  pytest plugin" width="960">
+</p>
 
-> Derive replayable per-test seeds and restore the Python random state.
+<h1 align="center">SeedScopePytest</h1>
 
-![Actual verification receipt](assets/demo.svg)
+<p align="center"><strong>Replay a test with a seed tied to its node ID.</strong></p>
 
-[中文说明](README.zh-CN.md) · [Tests](tests/) · [License](LICENSE)
+<p align="center"><img src="assets/badges.svg" alt="Python 3.11+ · Dependencies 1 · Version 0.1.0 · Ruff 0.17.8 · License 0BSD" width="627"></p>
 
-## Install
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-Python 3.11+.
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
-```sh
+## Why SeedScopePytest?
+
+Base seed `42` and node ID `test_demo.py::test_replay` produce `1955663395`. This is the seed in the example receipt. Use the same pytest root when reproducing it so the relative node ID stays identical.
+
+- An earlier test consumes a different number of random draws.
+- A failing test gets a different seed when run alone.
+- A single exit status hides whether setup, the test or teardown failed.
+
+![Read the seed alongside the phase outcomes](assets/concept.svg)
+
+## Quick start
+
+From the repository root, use Python 3.11+ · `pytest>=8,<10`.
+
+The first command previews a seed. The second runs the marked test and writes `receipt.json` with its phase outcomes.
+
+```bash
 python -m pip install .
+seedscopepytest --seed-scope 42 --node-id test_demo.py::test_replay
+python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
 ```
 
-## Use
+![Recorded CLI output and exit codes for SeedScopePytest](assets/demo.svg)
 
-Install, then mark tests with `@pytest.mark.seed_scope`. Run `pytest --seed-scope 123 --seed-receipt receipt.json`. The fixture `scope_seed` yields the derived uint32; marked tests use it for Python random automatically. Pytest entry point loads plugin.
+See the [integration receipt](examples/integration-receipt.json) for the original example.
+
+## Integration
+
+Mark selected tests with `@pytest.mark.seed_scope`. For each marked item the fixture hashes the decimal base seed, a NUL separator and the UTF-8 node ID, then interprets the first four bytes as a big-endian integer. It snapshots Python’s global random state and restores it in a finally block.
+
+```python
+from seedscopepytest import seed_for
+from random import Random
+
+seed = seed_for(42, "test_demo.py::test_replay")
+assert seed == 1955663395
+print(Random(seed).random())
+```
+
+The installed `pytest11` entry point loads the plugin. The [example](examples/test_demo.py) checks the generated value against a separate `random.Random(scope_seed)`. To compute the seed without running pytest, use `python seedscopepytest.py --seed-scope 42 --node-id test_demo.py::test_replay`.
+
+After installation, add this step to your workflow.
+
+```yaml
+- name: Run marked tests and save seeds
+  run: python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
+```
+
+## Data contract
+
+| Field | Contract |
+|---|---|
+| `seed_scope` | Explicit pytest marker. The fixture yields `None` for unmarked items. |
+| `scope_seed` | Unsigned 32-bit per-test seed for a marked item. |
+| `base_seed, exit_status` | The chosen integer and the pytest session result. |
+| `tests` | Map keyed by node ID with `seed` and observed phase `outcomes`. |
+
+```json
+{
+  "base_seed": 42,
+  "exit_status": 0,
+  "tests": {
+    "test_demo.py::test_replay": {
+      "seed": 1955663395,
+      "outcomes": {
+        "setup": "passed",
+        "call": "passed",
+        "teardown": "passed"
+      }
+    }
+  }
+}
+```
+
+## CLI reference
+
+| Argument | Behavior |
+|---|---|
+| `pytest --seed-scope INT` | Base integer seed, default 0. |
+| `pytest --seed-receipt FILE` | Write the JSON outcomes to this path after the session. |
+| `--node-id ID` | CLI preview for one node. Combine with `--seed-scope` and optionally `--json`. |
+| `--version` | Show the release version. |
+| `-h, --help` | List options and usage. |
+
+| Exit | Meaning |
+|---|---|
+| `0` | Seed preview succeeded, or pytest passed. |
+| `1` | pytest reported a failing test. |
+| `2` | Invalid preview arguments. For pytest, inspect its own session status in the receipt. |
 
 ## Scope and limits
 
-Only explicitly marked tests are seeded. Restores Python random state; not NumPy, Torch, threads or subprocesses. Receipt records setup/call/teardown outcomes and seed, not test values. Serial runs only; xdist unsupported.
+Use serial pytest. Active xdist workers are unsupported. Only Python’s module-level `random` state is restored. NumPy, Torch, custom generators, subprocesses and threads need their own controls. A receipt path is overwritten on each run.
 
-## Verification
+## Development and verification
 
-```sh
-python -m unittest discover -s tests -v
-python -m pip install build
+Use a fresh environment and a clean `dist/` directory. [CI](.github/workflows/ci.yml) covers Python 3.11 and 3.12 on Linux, Windows and macOS.
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
 python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
 ```
 
+The wheel wildcard above uses Bash. In PowerShell pass the full path to the built wheel.
 
+[Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [GitHub Actions](https://github.com/llwwx/SeedScopePytest/actions/workflows/ci.yml)
 
-License: 0BSD.
+## License
 
-See [actual local integration receipt](examples/integration-receipt.json).
+[0BSD](LICENSE)

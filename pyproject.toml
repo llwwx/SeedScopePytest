@@ -1,19 +1,19 @@
-    [build-system]
-    requires = ["setuptools>=77", "wheel"]
-    build-backend = "setuptools.build_meta"
-    [project]
-    name = "seedscopepytest"
-    version = "0.1.0"
-    description = "Derive replayable per-test seeds and restore the Python random state."
-    readme = "README.md"
-    requires-python = ">=3.11"
-    license = "0BSD"
-    license-files = ["LICENSE"]
-    dependencies = ["pytest>=8,<10"]
-    [project.scripts]
-    seedscopepytest = "seedscopepytest:main"
-    [tool.setuptools]
-    py-modules = ["seedscopepytest"]
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "seedscopepytest"
+version = "0.1.0"
+description = "Derive replayable per-test seeds and restore the Python random state."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = ["pytest>=8,<10"]
+[project.scripts]
+seedscopepytest = "seedscopepytest:main"
+[tool.setuptools]
+py-modules = ["seedscopepytest"]
 
 [project.entry-points.pytest11]
 seed_scope = "seedscopepytest"

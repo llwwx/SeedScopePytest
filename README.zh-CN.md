@@ -1,5 +1,129 @@
-# SeedScopePytest · Pytest 标记测试随机种子插件
+<p align="center">
+  <img src="assets/banner.zh-CN.svg" alt="SeedScopePytest · 测试  /  pytest 插件" width="960">
+</p>
 
-![实际验证结果](assets/demo.svg)
+<h1 align="center">SeedScopePytest</h1>
 
-Pytest 标记测试随机种子插件。Python 3.11+，先在仓库目录执行 `python -m pip install .`。接入和运行方式见[英文完整说明](README.md)。附带测试、源码和 0BSD 许可证。
+<p align="center"><strong>按测试节点标识重现随机种子。</strong></p>
+
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.11+ · 运行依赖 1 · 版本 0.1.0 · Ruff 0.17.8 · 许可 0BSD" width="535"></p>
+
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
+
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+
+## 为什么使用 SeedScopePytest
+
+基础种子 `42` 和节点 ID `test_demo.py::test_replay` 会生成 `1955663395`，与随附记录一致。复现时请使用相同的 pytest 根目录，确保相对节点 ID 一致。
+
+- 之前的测试多抽取了几个随机数。
+- 单独重跑失败用例时，拿到的种子变了。
+- 只有一个进程退出码，无法判断出错的是准备、执行还是清理阶段。
+
+![结合阶段结果查看种子](assets/concept.zh-CN.svg)
+
+## 快速开始
+
+在仓库根目录运行，使用 Python 3.11+ · `pytest>=8,<10`。
+
+第一条命令预览种子，第二条命令运行标记测试，并把各阶段结果写入 `receipt.json`。
+
+```bash
+python -m pip install .
+seedscopepytest --seed-scope 42 --node-id test_demo.py::test_replay
+python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
+```
+
+![实测命令行输出与退出码 · SeedScopePytest](assets/demo.zh-CN.svg)
+
+原始示例见[集成记录](examples/integration-receipt.json)。
+
+## 集成方式
+
+用 `@pytest.mark.seed_scope` 标记目标测试。夹具将十进制基础种子、空字节分隔符和 UTF-8 节点 ID 拼接后计算 SHA-256，取前四个字节，按大端读取为整数。测试前保存 Python 全局随机状态，在 finally 块中恢复。
+
+```python
+from seedscopepytest import seed_for
+from random import Random
+
+seed = seed_for(42, "test_demo.py::test_replay")
+assert seed == 1955663395
+print(Random(seed).random())
+```
+
+安装后由 `pytest11` 入口加载插件。[示例](examples/test_demo.py) 使用独立的 `random.Random(scope_seed)` 核对生成值。无需运行 pytest 即可通过 `python seedscopepytest.py --seed-scope 42 --node-id test_demo.py::test_replay` 预览种子。
+
+安装完成后，可在工作流中加入这一步。
+
+```yaml
+- name: Run marked tests and save seeds
+  run: python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
+```
+
+## 输入与输出
+
+| 字段 | 约束与含义 |
+|---|---|
+| `seed_scope` | 显式 pytest 标记。未标记用例得到的夹具值为 `None`。 |
+| `scope_seed` | 标记用例得到 32 位无符号整数种子。 |
+| `base_seed, exit_status` | 指定的基础整数种子与 pytest 会话退出码。 |
+| `tests` | 以节点 ID 为键，记录 `seed` 与观察到的各阶段 `outcomes`。 |
+
+```json
+{
+  "base_seed": 42,
+  "exit_status": 0,
+  "tests": {
+    "test_demo.py::test_replay": {
+      "seed": 1955663395,
+      "outcomes": {
+        "setup": "passed",
+        "call": "passed",
+        "teardown": "passed"
+      }
+    }
+  }
+}
+```
+
+## 命令行参考
+
+| 参数 | 作用 |
+|---|---|
+| `pytest --seed-scope INT` | 基础整数种子，默认 0。 |
+| `pytest --seed-receipt FILE` | 会话结束后写入 JSON 结果。 |
+| `--node-id ID` | 独立命令行预览单个节点，可配合 `--seed-scope` 与可选的 `--json`。 |
+| `--version` | 显示版本号。 |
+| `-h, --help` | 查看参数和用法。 |
+
+| 退出码 | 含义 |
+|---|---|
+| `0` | 种子预览成功，或 pytest 测试通过。 |
+| `1` | pytest 检测到测试失败。 |
+| `2` | 种子预览参数无效。pytest 的其他会话状态请查看记录。 |
+
+## 适用范围与限制
+
+请使用串行 pytest，不支持启用 xdist 并发。仅恢复 Python 模块级 `random` 状态。NumPy、Torch、独立生成器、子进程和线程需另行控制。每次运行会覆盖指定记录文件。
+
+## 开发与验证
+
+请在独立环境中运行，并确保 `dist/` 为空。[CI](.github/workflows/ci.yml) 覆盖 Linux、Windows 和 macOS 上的 Python 3.11、3.12。
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+上面的 wheel 通配符适用于 Bash。在 PowerShell 中请填写生成的 wheel 文件完整路径。
+
+[贡献说明](CONTRIBUTING.md) · [变更记录](CHANGELOG.md) · [GitHub Actions](https://github.com/llwwx/SeedScopePytest/actions/workflows/ci.yml)
+
+## 许可证
+
+[0BSD](LICENSE)
