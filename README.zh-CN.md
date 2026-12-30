@@ -1,18 +1,12 @@
-<p align="center">
-  <img src="assets/banner.zh-CN.svg" alt="SeedScopePytest · 测试  /  pytest 插件" width="960">
-</p>
-
 <h1 align="center">SeedScopePytest</h1>
 
-<p align="center"><strong>按测试节点标识重现随机种子。</strong></p>
-
-<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.11+ · 运行依赖 1 · 版本 0.1.0 · Ruff 0.17.8 · 许可 0BSD" width="535"></p>
+<p align="center"><strong>按相同种子复现一个 pytest 节点，再逐阶段对比。</strong></p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="examples/">示例</a> · <a href="tests/">测试</a></p>
 
-[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+<p align="center"><img src="assets/banner.zh-CN.svg" alt="基础种子 42 和示例节点 ID 对应 32 位整数 1955663395。" width="960"></p>
 
-**安装后一分钟复现** · 重跑[标记测试](examples/test_demo.py)，与[既有记录](examples/receipt.json)逐项比较。下方是比较命令打印的最后一行。
+**安装后一分钟复现** · 用基础种子 `42` 重跑[标记测试](examples/test_demo.py)，与[既有记录](examples/receipt.json)逐项比较。下方显示比较命令打印的最后一行。
 
 ```bash
 python -m pytest -q --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt replay.json
@@ -25,6 +19,10 @@ MATCH  common=1  missing=0  added=0  changed=0  session_changed=False
 
 `MATCH` 表示记录的阶段结果与种子一致。两次完全相同的失败也会匹配。请保持 pytest 根目录相同，以免节点 ID 改变。
 
+<p align="center"><img src="assets/badges.zh-CN.svg" alt="Python 3.11+ · 运行依赖 1 · 版本 0.1.0 · Ruff 0.17.8 · 许可 0BSD" width="531"></p>
+
+[快速开始](#快速开始) · [集成方式](#集成方式) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [适用范围与限制](#适用范围与限制) · [开发与验证](#开发与验证)
+
 ## 为什么使用 SeedScopePytest
 
 基础种子 `42` 和节点 ID `test_demo.py::test_replay` 会生成 `1955663395`，与随附记录一致。复现时请使用相同的 pytest 根目录，确保相对节点 ID 一致。
@@ -33,7 +31,7 @@ MATCH  common=1  missing=0  added=0  changed=0  session_changed=False
 - 单独重跑失败用例时，拿到的种子变了。
 - 只有一个进程退出码，无法判断出错的是准备、执行还是清理阶段。
 
-![结合阶段结果查看种子](assets/concept.zh-CN.svg)
+![两份记录的种子一致，三个阶段均通过，退出状态均为 0。](assets/concept.zh-CN.svg)
 
 ## 快速开始
 
@@ -47,7 +45,7 @@ seedscopepytest --seed-scope 42 --node-id test_demo.py::test_replay
 python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
 ```
 
-![实测命令行输出与退出码 · SeedScopePytest](assets/demo.zh-CN.svg)
+![纯文本和 JSON 预览种子一致，实跑测试记录也与复现结果相符。](assets/demo.zh-CN.svg)
 
 原始示例见[集成记录](examples/integration-receipt.json)。
 

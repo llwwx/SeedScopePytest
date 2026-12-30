@@ -1,18 +1,12 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="SeedScopePytest · Testing  /  pytest plugin" width="960">
-</p>
-
 <h1 align="center">SeedScopePytest</h1>
 
-<p align="center"><strong>Replay a test with a seed tied to its node ID.</strong></p>
-
-<p align="center"><img src="assets/badges.svg" alt="Python 3.11+ · Dependencies 1 · Version 0.1.0 · Ruff 0.17.8 · License 0BSD" width="627"></p>
+<p align="center"><strong>Replay one pytest node with the same seed and compare each test phase.</strong></p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="examples/">Examples</a> · <a href="tests/">Tests</a></p>
 
-[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+<p align="center"><img src="assets/banner.svg" alt="Base seed 42 and the example node ID reproduce the 32-bit integer 1955663395." width="960"></p>
 
-**One minute after installation** · Replay the marked [example test](examples/test_demo.py) and compare it with a [recorded run](examples/receipt.json). The comparison prints the final line below.
+**One minute after installation** · Rerun the marked [example test](examples/test_demo.py) with base seed `42`. Compare its receipt with a [recorded run](examples/receipt.json). The final line below comes from the comparison.
 
 ```bash
 python -m pytest -q --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt replay.json
@@ -25,6 +19,10 @@ MATCH  common=1  missing=0  added=0  changed=0  session_changed=False
 
 `MATCH` means the recorded phases and seeds agree. Two identical failures also match. Keep the same pytest root so node IDs stay stable.
 
+<p align="center"><img src="assets/badges.svg" alt="Python 3.11+ · Dependencies 1 · Version 0.1.0 · Ruff 0.17.8 · License 0BSD" width="635"></p>
+
+[Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
+
 ## Why SeedScopePytest?
 
 Base seed `42` and node ID `test_demo.py::test_replay` produce `1955663395`. This is the seed in the example receipt. Use the same pytest root when reproducing it so the relative node ID stays identical.
@@ -33,7 +31,7 @@ Base seed `42` and node ID `test_demo.py::test_replay` produce `1955663395`. Thi
 - A failing test gets a different seed when run alone.
 - A single exit status hides whether setup, the test or teardown failed.
 
-![Read the seed alongside the phase outcomes](assets/concept.svg)
+![Both receipts contain the same seed, three passed phases and exit status zero.](assets/concept.svg)
 
 ## Quick start
 
@@ -47,7 +45,7 @@ seedscopepytest --seed-scope 42 --node-id test_demo.py::test_replay
 python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
 ```
 
-![Recorded CLI output and exit codes for SeedScopePytest](assets/demo.svg)
+![The plain and JSON previews agree. The recorded test also matches its replay.](assets/demo.svg)
 
 See the [integration receipt](examples/integration-receipt.json) for the original example.
 

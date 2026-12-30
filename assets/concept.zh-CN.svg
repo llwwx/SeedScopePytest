@@ -1,32 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
-<title id="title">SeedScopePytest · 结合阶段结果查看种子</title>
-<desc id="desc">已完成各阶段 / test_demo.py::test_replay / exit_status = 0 / setup / call / teardown / 执行阶段的种子 / --seed-scope 42 / 1955663395 / call = passed</desc>
-<defs><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101e35"/><stop offset="1" stop-color="#080f1e"/></linearGradient><radialGradient id="a"><stop stop-color="#d0afef" stop-opacity=".11"/><stop offset="1" stop-color="#d0afef" stop-opacity="0"/></radialGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#base)" stroke="none"/>
-<rect x="330" y="0" width="630" height="344" rx="18" fill="url(#a)" stroke="none"/>
+<title id="title">对照已有记录和复现结果</title>
+<desc id="desc">对照已有记录和复现结果</desc>
+<defs>
+</defs>
 <g xml:space="preserve">
-<text x="34" y="46" text-anchor="start" fill="#edf6ff" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="25" font-weight="700">结合阶段结果查看种子</text>
-<rect x="30" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="52" y="106" text-anchor="start" fill="#68e9c0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">已完成各阶段</text>
-<text x="52" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">test_demo.py::test_replay</text>
-<text x="52" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">exit_status = 0</text>
-<text x="52" y="293" text-anchor="start" fill="#68e9c0" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">setup / call / teardown</text>
-<rect x="53" y="167" width="127" height="41" rx="5" fill="#68e9c0" stroke="none"/>
-<text x="117" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">setup</text>
-<rect x="185" y="167" width="127" height="41" rx="5" fill="#68e9c0" stroke="none"/>
-<text x="249" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">call</text>
-<rect x="317" y="167" width="127" height="41" rx="5" fill="#68e9c0" stroke="none"/>
-<text x="381" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">teardown</text>
-<rect x="491" y="70" width="439" height="248" rx="13" fill="#0e1d32" stroke="#28425e"/>
-<text x="513" y="106" text-anchor="start" fill="#ffae86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', Arial, sans-serif" font-size="18" font-weight="680">执行阶段的种子</text>
-<text x="513" y="143" text-anchor="start" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16.5" font-weight="500">--seed-scope 42</text>
-<text x="513" y="257" text-anchor="start" fill="#edf6ff" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="670">1955663395</text>
-<text x="513" y="293" text-anchor="start" fill="#ffae86" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="540">call = passed</text>
-<rect x="514" y="167" width="127" height="41" rx="5" fill="#233850" stroke="none"/>
-<text x="578" y="193" text-anchor="middle" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">setup</text>
-<rect x="646" y="167" width="127" height="41" rx="5" fill="#ffae86" stroke="none"/>
-<text x="710" y="193" text-anchor="middle" fill="#0b1425" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">call</text>
-<rect x="778" y="167" width="127" height="41" rx="5" fill="#233850" stroke="none"/>
-<text x="842" y="193" text-anchor="middle" fill="#adc0d5" font-family="ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="700">teardown</text>
+<rect x="0" y="0" width="960" height="344" rx="0" fill="#ffffff"/>
+<text x="24" y="46" font-size="29" fill="#151819" font-weight="500" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">两次运行哪些记录相同？</text>
+<text x="931" y="45" font-size="17" fill="#49586f" font-weight="500" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="end">test_demo.py::test_replay</text>
+<text x="28" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">运行记录</text>
+<text x="241" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">seed</text>
+<text x="426" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">setup</text>
+<text x="556" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">call</text>
+<text x="680" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">teardown</text>
+<text x="837" y="100" font-size="17" fill="#49586f" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">exit</text>
+<rect x="22" y="117" width="910" height="55" fill="#f2f5fa"/>
+<text x="28" y="151" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">receipt.json</text>
+<text x="241" y="151" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">1955663395</text>
+<text x="426" y="151" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="556" y="151" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="680" y="151" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="837" y="151" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">0</text>
+<rect x="22" y="173" width="910" height="55" fill="#dfebfe"/>
+<text x="28" y="207" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">replay.json</text>
+<text x="241" y="207" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">1955663395</text>
+<text x="426" y="207" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="556" y="207" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="680" y="207" font-size="19" fill="#006442" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">passed</text>
+<text x="837" y="207" font-size="19" fill="#151819" font-weight="600" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">0</text>
+<rect x="22" y="257" width="910" height="64" fill="#07152d"/>
+<text x="42" y="297" font-size="23" fill="#73e3c3" font-weight="650" font-family="Consolas,'SFMono-Regular','Liberation Mono','Microsoft YaHei','Noto Sans CJK SC',monospace" text-anchor="start">MATCH</text>
+<text x="152" y="296" font-size="19" fill="#ffffff" font-weight="500" font-family="'Segoe UI','Helvetica Neue',Arial,'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="start">两份记录一致。如果两次运行发生相同失败，也会匹配。</text>
 </g>
 </svg>
