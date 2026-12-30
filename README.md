@@ -12,6 +12,19 @@
 
 [Quick start](#quick-start) · [Integration](#integration) · [Data contract](#data-contract) · [CLI reference](#cli-reference) · [Scope and limits](#scope-and-limits) · [Development and verification](#development-and-verification)
 
+**One minute after installation** · Replay the marked [example test](examples/test_demo.py) and compare it with a [recorded run](examples/receipt.json). The comparison prints the final line below.
+
+```bash
+python -m pytest -q --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt replay.json
+python seedscopepytest.py --compare examples/receipt.json replay.json
+```
+
+```text
+MATCH  common=1  missing=0  added=0  changed=0  session_changed=False
+```
+
+`MATCH` means the recorded phases and seeds agree. Two identical failures also match. Keep the same pytest root so node IDs stay stable.
+
 ## Why SeedScopePytest?
 
 Base seed `42` and node ID `test_demo.py::test_replay` produce `1955663395`. This is the seed in the example receipt. Use the same pytest root when reproducing it so the relative node ID stays identical.
@@ -60,6 +73,12 @@ After installation, add this step to your workflow.
   run: python -m pytest --rootdir=examples examples/test_demo.py --seed-scope 42 --seed-receipt receipt.json
 ```
 
+### Diagnose a changed replay
+
+Use `compare_receipts(before, after)` on two parsed receipt dictionaries or add `--json` to the comparison command. Each `changed` row carries both seeds and the changed phase outcomes in before/after order. A missing phase is null. `session` records base-seed and exit-code changes. Added and missing IDs remain separate, including parameter changes.
+
+The CLI reads UTF-8 receipts up to 16,000,000 bytes each. Duplicate keys and seeds inconsistent with a node’s ID or base seed are input errors. A test skipped before fixture setup records its derived seed and observed phases even if the random state was never installed.
+
 ## Data contract
 
 | Field | Contract |
@@ -93,14 +112,15 @@ After installation, add this step to your workflow.
 | `pytest --seed-scope INT` | Base integer seed, default 0. |
 | `pytest --seed-receipt FILE` | Write the JSON outcomes to this path after the session. |
 | `--node-id ID` | CLI preview for one node. Combine with `--seed-scope` and optionally `--json`. |
+| `--compare BEFORE AFTER` | Check two raw JSON receipts. Use `--json` for per-node details. |
 | `--version` | Show the release version. |
 | `-h, --help` | List options and usage. |
 
 | Exit | Meaning |
 |---|---|
-| `0` | Seed preview succeeded, or pytest passed. |
-| `1` | pytest reported a failing test. |
-| `2` | Invalid preview arguments. For pytest, inspect its own session status in the receipt. |
+| `0` | Seed preview succeeded, receipts matched or pytest passed. |
+| `1` | Receipts differed or pytest reported a failing test. |
+| `2` | Invalid preview arguments or receipt. For pytest, inspect its own session status in the receipt. |
 
 ## Scope and limits
 

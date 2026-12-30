@@ -1,0 +1,14 @@
+{
+  "base_seed": 42,
+  "exit_status": 0,
+  "tests": {
+    "test_demo.py::test_replay": {
+      "seed": 1955663395,
+      "outcomes": {
+        "setup": "passed",
+        "call": "passed",
+        "teardown": "passed"
+      }
+    }
+  }
+}
