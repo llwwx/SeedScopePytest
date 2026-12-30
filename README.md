@@ -53,7 +53,7 @@ See the [integration receipt](examples/integration-receipt.json) for the origina
 
 ## Integration
 
-Mark selected tests with `@pytest.mark.seed_scope`. For each marked item the fixture hashes the decimal base seed, a NUL separator and the UTF-8 node ID, then interprets the first four bytes as a big-endian integer. It snapshots Python’s global random state and restores it in a finally block.
+Mark selected tests with `@pytest.mark.seed_scope`. For each marked item the fixture computes SHA-256 over the decimal base seed, a NUL separator and the UTF-8 node ID, then interprets the first four bytes as a big-endian integer. It snapshots Python’s global random state and restores it in a finally block.
 
 ```python
 from seedscopepytest import seed_for
